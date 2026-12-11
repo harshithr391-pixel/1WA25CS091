@@ -1,0 +1,137 @@
+====================================================================
+LEETCODE 707: DESIGN LINKED LIST (UNIT 2 - SINGLY LINKED LIST)
+Student Name: HARSHITH R | USN: 1WA25CS091
+====================================================================
+
+PROBLEM:
+Design and implement a linked list supporting get(index), addAtHead(val), addAtTail(val), addAtIndex(index, val), and deleteAtIndex(index).
+
+--------------------------------------------------------------------
+SOURCE CODE (C):
+--------------------------------------------------------------------
+#include <stdlib.h>
+
+typedef struct Node {
+    int val;
+    struct Node* next;
+} Node;
+
+typedef struct {
+    Node* head;
+} MyLinkedList;
+
+MyLinkedList* myLinkedListCreate() {
+    MyLinkedList* obj = malloc(sizeof(MyLinkedList));
+    obj->head = NULL;
+    return obj;
+}
+
+int myLinkedListGet(MyLinkedList* obj, int index) {
+    if (index < 0)
+        return -1;
+
+    Node* temp = obj->head;
+
+    for (int i = 0; i < index && temp != NULL; i++)
+        temp = temp->next;
+
+    return temp == NULL ? -1 : temp->val;
+}
+
+void myLinkedListAddAtHead(MyLinkedList* obj, int val) {
+    Node* newNode = malloc(sizeof(Node));
+
+    newNode->val = val;
+    newNode->next = obj->head;
+    obj->head = newNode;
+}
+
+void myLinkedListAddAtTail(MyLinkedList* obj, int val) {
+    Node* newNode = malloc(sizeof(Node));
+
+    newNode->val = val;
+    newNode->next = NULL;
+
+    if (obj->head == NULL) {
+        obj->head = newNode;
+        return;
+    }
+
+    Node* temp = obj->head;
+
+    while (temp->next != NULL)
+        temp = temp->next;
+
+    temp->next = newNode;
+}
+
+void myLinkedListAddAtIndex(MyLinkedList* obj, int index, int val) {
+    if (index < 0)
+        index = 0;
+
+    if (index == 0) {
+        myLinkedListAddAtHead(obj, val);
+        return;
+    }
+
+    Node* temp = obj->head;
+
+    for (int i = 0; i < index - 1 && temp != NULL; i++)
+        temp = temp->next;
+
+    if (temp == NULL)
+        return;
+
+    Node* newNode = malloc(sizeof(Node));
+
+    newNode->val = val;
+    newNode->next = temp->next;
+    temp->next = newNode;
+}
+
+void myLinkedListDeleteAtIndex(MyLinkedList* obj, int index) {
+    if (index < 0 || obj->head == NULL)
+        return;
+
+    Node* temp = obj->head;
+
+    if (index == 0) {
+        obj->head = temp->next;
+        free(temp);
+        return;
+    }
+
+    for (int i = 0; i < index - 1 && temp != NULL; i++)
+        temp = temp->next;
+
+    if (temp == NULL || temp->next == NULL)
+        return;
+
+    Node* del = temp->next;
+    temp->next = del->next;
+    free(del);
+}
+
+void myLinkedListFree(MyLinkedList* obj) {
+    Node* temp = obj->head;
+
+    while (temp != NULL) {
+        Node* next = temp->next;
+        free(temp);
+        temp = next;
+    }
+
+    free(obj);
+}
+
+--------------------------------------------------------------------
+OUTPUT:
+--------------------------------------------------------------------
+Status: Accepted
+Runtime: 0 ms
+
+Testcase (Case 1):
+Input:  ["MyLinkedList","addAtHead","deleteAtIndex","addAtTail","get"]
+        [[],[1],[0],[2],[0]]
+Output: [null,null,null,null,2]
+====================================================================
