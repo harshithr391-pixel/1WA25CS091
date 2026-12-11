@@ -1,0 +1,55 @@
+====================================================================
+LEETCODE 20: VALID PARENTHESES (UNIT 1 - STACK)
+Student Name: HARSHITH R | USN: 1WA25CS091
+====================================================================
+
+PROBLEM:
+Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid using a stack.
+
+--------------------------------------------------------------------
+SOURCE CODE (C):
+--------------------------------------------------------------------
+bool isValid(char* s) {
+    int n = strlen(s);
+    char* stack = malloc(n * sizeof(char));
+    int top = -1;
+
+    for (int i = 0; i < n; i++) {
+        char ch = s[i];
+
+        if (ch == '(' || ch == '{' || ch == '[') {
+            stack[++top] = ch;
+        }
+        else {
+            if (top == -1) {
+                free(stack);
+                return false;
+            }
+
+            char temp = stack[top--];
+
+            if ((ch == ')' && temp != '(') ||
+                (ch == '}' && temp != '{') ||
+                (ch == ']' && temp != '[')) {
+                free(stack);
+                return false;
+            }
+        }
+    }
+
+    bool result = (top == -1);
+
+    free(stack);
+    return result;
+}
+
+--------------------------------------------------------------------
+OUTPUT:
+--------------------------------------------------------------------
+Status: Accepted
+Runtime: 0 ms
+
+Testcase (Case 1):
+Input:  s = "()"
+Output: true
+====================================================================
