@@ -1,0 +1,50 @@
+====================================================================
+LEETCODE 328: ODD EVEN LINKED LIST (UNIT 2 - SINGLY LINKED LIST)
+Student Name: HARSHITH R | USN: 1WA25CS091
+====================================================================
+
+PROBLEM:
+Given the head of a singly linked list, group all nodes with odd indices together followed by the nodes with even indices, and return the reordered list.
+
+--------------------------------------------------------------------
+SOURCE CODE (C):
+--------------------------------------------------------------------
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     struct ListNode *next;
+ * };
+ */
+struct ListNode* oddEvenList(struct ListNode* head) {
+    if (head == NULL || head->next == NULL) {
+        return head;
+    }
+
+    struct ListNode* odd = head;
+    struct ListNode* even = head->next;
+    struct ListNode* evenHead = even;
+
+    while (even != NULL && even->next != NULL) {
+        odd->next = even->next;
+        odd = odd->next;
+
+        even->next = odd->next;
+        even = even->next;
+    }
+
+    odd->next = evenHead;
+
+    return head;
+}
+
+--------------------------------------------------------------------
+OUTPUT:
+--------------------------------------------------------------------
+Status: Accepted
+Runtime: 0 ms
+
+Testcase (Case 1):
+Input:  head = [1,2,3,4,5]
+Output: [1,3,5,2,4]
+====================================================================
