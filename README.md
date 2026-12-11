@@ -8,33 +8,33 @@
 
 ## Programs
 
-| Lab | Program | Source | Result |
+| Programs | Program | Text File | Result |
 |---|---|---|---|
-| 00 | Array insertion and deletion | `main.c` | `result.png` |
-|  | Binary search | `Binary_search.c` | `result.png` |
-|  | Linear search | `linear_search.c` | `Result.png` |
-| 01 | Stack | `stack.c` | `result.png` |
-|  | Infix to postfix | `infix_postfix.c` | `result.png` |
-| 02 | Circular queue | `Circular_Queue.c` | `result.png` |
-|  | Linear queue | `Linear_Queue.c` | `result.png` |
-|  | LeetCode: Valid Parentheses | — | `Leetcode.png` |
-| 03 | Singly linked-list insertion | `Singly_Linked_List.c` | `result.png` |
-|  | Singly linked-list deletion | `Singly_Linked_List_Deletion.c` | `result.png` |
-|  | LeetCode 707: Design Linked List | — | `result.png` |
-|  | LeetCode 328: Odd Even Linked List | — | `result.png` |
-| 04 | Doubly linked list | `doubly_linked_list.c` | — |
-|  | Linked-list concatenation | `concatinating.c` | — |
-|  | Queue using linked list | `queue_linked_list.c` | — |
-|  | Reverse linked list | `reversing.c` | — |
-|  | Sorting | `sorting.c` | — |
-|  | Stack using linked list | `stack_linked_list.c` | — |
-| 05 | LeetCode 100: Same Tree | — | `result.png` |
-|  | LeetCode 707: Design Linked List | — | `result.png` |
-| 06 | Breadth-First Search (BFS) | `BFS.c` | `result.png` |
-|  | Binary Search Tree | `BST.c` | `result.png` |
-|  | Depth-First Search (DFS) | `DFS.c` | `result.png` |
-| 07 | Hashing | `hashing.c` | `result.png` |
+| 1 | Array insertion and deletion | `array_insertion_deletion.txt` | `array_insertion_deletion.png` |
+| 2 | Binary search | `binary_search.txt` | `binary_search.png` |
+| 3 | Linear search | `linear_search.txt` | `linear_search.png` |
+| 4 | Stack | `stack.txt` | `stack.png` |
+| 5 | Infix to postfix | `infix_postfix.txt` | `infix_postfix.png` |
+| 6 | Circular queue | `circular_queue.txt` | `circular_queue.png` |
+| 7 | Linear queue | `linear_queue.txt` | `linear_queue.png` |
+| 8 | LeetCode: Valid Parentheses | `leetcode_20_valid_parentheses.txt` | `leetcode_20_valid_parentheses.png` |
+| 9 | Singly linked-list insertion | `singly_linked_list_insertion.txt` | `singly_linked_list_insertion.png` |
+| 10 | Singly linked-list deletion | `singly_linked_list_deletion.txt` | `singly_linked_list_deletion.png` |
+| 11 | LeetCode 707: Design Linked List | `leetcode_707_design_linked_list.txt` | `leetcode_707_design_linked_list.png` |
+| 12 | LeetCode 328: Odd Even Linked List | `leetcode_328_odd_even_linked_list.txt` | `leetcode_328_odd_even_linked_list.png` |
+| 13 | Doubly linked list | `doubly_linked_list.txt` | `doubly_linked_list.png` |
+| 14 | Linked-list concatenation | `concatinating.txt` | `concatinating.png` |
+| 15 | Queue using linked list | `queue_linked_list.txt` | `queue_linked_list.png` |
+| 16 | Reverse linked list | `reversing.txt` | `reversing.png` |
+| 17 | Sorting | `sorting.txt` | `sorting.png` |
+| 18 | Stack using linked list | `stack_linked_list.txt` | `stack_linked_list.png` |
+| 19 | LeetCode 100: Same Tree | `leetcode_100_same_tree.txt` | `leetcode_100_same_tree.png` |
+| 20 | LeetCode 707: Design Linked List | `leetcode_707_design_linked_list.txt` | `leetcode_707_design_linked_list.png` |
+| 21 | Breadth-First Search (BFS) | `bfs.txt` | `bfs.png` |
+| 22 | Binary Search Tree | `bst.txt` | `bst.png` |
+| 23 | Depth-First Search (DFS) | `dfs.txt` | `dfs.png` |
+| 24 | Hashing table linear probing | `hashing table linear probing.txt` | `hashing table linear probing.png` |
 
 ## Repository contents
 
-The lab folders contain C source files and, where available, PNG images showing the program output. Some folders also contain compiled executable and object files.
+The lab folders contain `.txt` code files and PNG images showing the program output. Some folders also contain compiled executable and object files.
